@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freshman Survival Guide</title>
+    <style>
+        :root {
+            --primary: #4a90e2;
+            --secondary: #50e3c2;
+            --dark: #2c3e50;
+            --light: #f4f7f6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border-top: 5px solid var(--primary);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: var(--primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        .card.active .content {
+            max-height: 300px;
+            margin-top: 15px;
+        }
+
+        .icon {
+            font-size: 1.2em;
+        }
+
+        #status-bar {
+            background: var(--dark);
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🎓 Freshman Survival Toolkit</h1>
+        <p>Master your first year with these essential pillars.</p>
+    </header>
+
+    <div id="status-bar">Tips Read: <span id="count">0</span> / 4</div>
+
+    <div class="card-grid">
+        <div class="card" onclick="toggleCard(this)">
+            <h3>💰 Finance <span class="icon">+</span></h3>
+            <div class="content">
+                <ul>
+                    <li><strong>Rule of 3:</strong> Wait 3 days before any non-essential purchase.</li>
+                    <li><strong>Textbook Hack:</strong> Never buy new. Check the library reserve or rent digital copies.</li>
+                    <li><strong>Cooking:</strong> Eating out 5x a week is the fastest way to go broke. Learn 3 basic recipes.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card" onclick="toggleCard(this)">
+            <h3>🍎 Wellness <span class="icon">+</span></h3>
+            <div class="content">
+                <ul>
+                    <li><strong>The 20-Minute Walk:</strong> Reset your stress levels daily with movement.</li>
+                    <li><strong>Hydration:</strong> Carry a reusable bottle. Fatigue is often just dehydration.</li>
+                    <li><strong>Boundaries:</strong> It is okay to say "no" to a party if you are burnt out.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card" onclick="toggleCard(this)">
+            <h3>📚 Academics <span class="icon">+</span></h3>
+            <div class="content">
+                <ul>
+                    <li><strong>Office Hours:</strong> Visit professors twice a semester. It makes you a person, not a number.</li>
+                    <li><strong>Pomodoro Technique:</strong> Study for 25 mins, break for 5. Repeat.</li>
+                    <li><strong>Early Start:</strong> Aim to finish assignments 2 days before the deadline.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card" onclick="toggleCard(this)">
+            <h3>🤝 Social Skills <span class="icon">+</span></h3>
+            <div class="content">
+                <ul>
+                    <li><strong>Join One Club:</strong> Pick one professional and one "just for fun" organization.</li>
+                    <li><strong>Listen More:</strong> Ask people about their majors and hometowns; be a genuine listener.</li>
+                    <li><strong>Safety:</strong> Always use the "Buddy System" when going out at night.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let readTips = new Set();
+
+    function toggleCard(element) {
+        // Toggle the active class
+        element.classList.toggle('active');
+        
+        // Change icon
+        const icon = element.querySelector('.icon');
+        icon.textContent = element.classList.contains('active') ? '−' : '+';
+
+        // Update Tracker
+        const title = element.querySelector('h3').textContent;
+        readTips.add(title);
+        document.getElementById('count').textContent = readTips.size;
+    }
+</script>
+
+</body>
+</html>
