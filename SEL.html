@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RIT Orientation 2026 | SEL Workshop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        :root {
+            --rit-orange: #F76902;
+            --rit-brown: #513127;
+            --rit-black: #000000;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fdfcfb;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .rit-gradient {
+            background: linear-gradient(135deg, #F76902 0%, #d45a00 100%);
+        }
+
+        .custom-shadow {
+            box-shadow: 0 10px 25px -5px rgba(247, 105, 2, 0.15), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-btn.active {
+            color: var(--rit-orange);
+            font-weight: 700;
+            border-bottom: 3px solid var(--rit-orange);
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- Header -->
+    <header class="rit-gradient text-white py-14 px-6 text-center shadow-lg">
+        <div class="mb-4 inline-block bg-black/20 p-4 rounded-full border border-white/30">
+            <i class="fas fa-paw text-3xl"></i>
+        </div>
+        <h1 class="text-4xl md:text-5xl font-bold mb-2 uppercase tracking-tight">Tiger Success Workshop</h1>
+        <p class="text-xl opacity-90 max-w-2xl mx-auto font-light">Navigating your social & emotional transition to RIT 2026.</p>
+        <div class="mt-8 flex justify-center gap-4">
+            <span class="bg-black/30 px-4 py-2 rounded-full text-sm font-semibold border border-white/20">Brick City Bound</span>
+            <span class="bg-black/30 px-4 py-2 rounded-full text-sm font-semibold border border-white/20">Class of 2030</span>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 bg-white border-b border-slate-200 z-50">
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="flex overflow-x-auto no-scrollbar justify-between py-4">
+                <button onclick="showTab('welcome')" class="nav-btn active px-4 pb-2 whitespace-nowrap">Welcome</button>
+                <button onclick="showTab('self-awareness')" class="nav-btn text-slate-500 hover:text-[#F76902] px-4 pb-2 whitespace-nowrap">Self-Awareness</button>
+                <button onclick="showTab('self-management')" class="nav-btn text-slate-500 hover:text-[#F76902] px-4 pb-2 whitespace-nowrap">Self-Management</button>
+                <button onclick="showTab('social-awareness')" class="nav-btn text-slate-500 hover:text-[#F76902] px-4 pb-2 whitespace-nowrap">Social Awareness</button>
+                <button onclick="showTab('scenarios')" class="nav-btn text-slate-500 hover:text-[#F76902] px-4 pb-2 whitespace-nowrap">Real Scenarios</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto p-6 mt-8 mb-24">
+
+        <!-- Tab: Welcome -->
+        <section id="welcome" class="tab-content active">
+            <div class="bg-white p-8 rounded-2xl custom-shadow border border-slate-100">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="bg-orange-50 p-3 rounded-xl">
+                        <i class="fas fa-university text-[#F76902] text-2xl"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold text-slate-900">Tiger Pride Starts Here</h2>
+                </div>
+                <p class="text-lg leading-relaxed text-slate-600 mb-6">
+                    Welcome to the Brick City! RIT is a place where innovation, technology, and art intersect. To thrive here, you’ll need to master the art of <strong>Social Emotional Learning (SEL)</strong>—the skills that help you navigate complex projects, build lasting friendships, and handle academic pressure.
+                </p>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="p-5 border-l-4 border-[#F76902] bg-slate-50 rounded-r-xl transition">
+                        <h3 class="font-bold text-[#F76902] mb-2">Tiger Grit</h3>
+                        <p class="text-sm">Staying resilient when that first lab report or studio critique is tougher than expected.</p>
+                    </div>
+                    <div class="p-5 border-l-4 border-[#513127] bg-slate-50 rounded-r-xl transition">
+                        <h3 class="font-bold text-[#513127] mb-2">Brick City Bonds</h3>
+                        <p class="text-sm">Creating meaningful relationships across RIT's diverse student body and NTID.</p>
+                    </div>
+                    <div class="p-5 border-l-4 border-[#F76902] bg-slate-50 rounded-r-xl transition">
+                        <h3 class="font-bold text-[#F76902] mb-2">Self-Mastery</h3>
+                        <p class="text-sm">Balancing high-level academics with well-being and campus life.</p>
+                    </div>
+                </div>
+                <button onclick="showTab('self-awareness')" class="mt-8 w-full bg-[#F76902] text-white py-4 rounded-xl font-bold hover:bg-[#d45a00] shadow-md transition-all active:scale-[0.98]">Enter Orientation Workshop →</button>
+            </div>
+        </section>
+
+        <!-- Tab: Self-Awareness -->
+        <section id="self-awareness" class="tab-content">
+            <div class="bg-white p-8 rounded-2xl custom-shadow">
+                <h2 class="text-2xl font-bold mb-4 text-slate-900 border-b-2 border-orange-100 pb-2">1. Self-Awareness</h2>
+                <p class="text-slate-600 mb-6">Being a Tiger means knowing when you're at your best and when you need to recharge.</p>
+                
+                <div class="space-y-6">
+                    <label class="block font-semibold">How's your "Tiger Spirit" today?</label>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <button onclick="selectEmotion(this, 'Ready to Roar')" class="emotion-btn border-2 border-slate-200 p-4 rounded-xl hover:border-[#F76902] text-center bg-white transition-all">🐯 Ready to Roar</button>
+                        <button onclick="selectEmotion(this, 'A Bit Overwhelmed')" class="emotion-btn border-2 border-slate-200 p-4 rounded-xl hover:border-[#F76902] text-center bg-white transition-all">😰 Overwhelmed</button>
+                        <button onclick="selectEmotion(this, 'In the Lab Zone')" class="emotion-btn border-2 border-slate-200 p-4 rounded-xl hover:border-[#F76902] text-center bg-white transition-all">💻 In the Zone</button>
+                        <button onclick="selectEmotion(this, 'New Tiger Jitters')" class="emotion-btn border-2 border-slate-200 p-4 rounded-xl hover:border-[#F76902] text-center bg-white transition-all">💡 Thinking Big</button>
+                    </div>
+                    
+                    <div id="emotion-feedback" class="hidden p-4 bg-orange-50 text-[#F76902] rounded-lg text-sm border border-orange-100 italic">
+                        "Feeling <span id="selected-emotion-text"></span> is a standard part of the transition. We have resources to support every mood!"
+                    </div>
+
+                    <div class="mt-8">
+                        <label class="block font-semibold mb-2">Tiger Mindset Check:</label>
+                        <div class="space-y-3">
+                            <div onclick="checkMindset(this, false)" class="p-4 border rounded-lg cursor-pointer hover:bg-slate-50 transition">"I missed a project deadline; I'm just not cut out for this major."</div>
+                            <div onclick="checkMindset(this, true)" class="p-4 border rounded-lg cursor-pointer hover:bg-slate-50 transition">"I missed a deadline; I'll talk to my Professor and visit the SHED for time management help."</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab: Self-Management -->
+        <section id="self-management" class="tab-content">
+            <div class="bg-white p-8 rounded-2xl custom-shadow">
+                <h2 class="text-2xl font-bold mb-4 text-slate-900 border-b-2 border-orange-100 pb-2">2. Self-Management</h2>
+                <p class="text-slate-600 mb-6">From Global Village to the Infinity Quad, managing your stress is vital for success.</p>
+                
+                <div class="bg-[#513127] text-white p-6 rounded-xl shadow-inner">
+                    <h3 class="font-bold mb-4 flex items-center gap-2">
+                        <i class="fas fa-wind"></i> Grounding in the Brick City
+                    </h3>
+                    <div class="space-y-4 opacity-90 text-sm">
+                        <div class="flex gap-4 items-center">
+                            <span class="w-8 h-8 flex items-center justify-center bg-[#F76902] text-white rounded-full flex-shrink-0">5</span>
+                            <p>Things you can see (The Sentinel, the bricks, your RIT ID card...)</p>
+                        </div>
+                        <div class="flex gap-4 items-center">
+                            <span class="w-8 h-8 flex items-center justify-center bg-[#F76902] text-white rounded-full flex-shrink-0">4</span>
+                            <p>Things you can touch (The texture of your laptop, your Tiger hoodie...)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 border-2 border-dashed border-slate-200 p-6 rounded-xl">
+                    <h3 class="font-bold mb-2 text-[#F76902]">Quarter/Semester Focus</h3>
+                    <p class="text-sm text-slate-500 mb-4">Mastering the pace of RIT academics requires intentional breaks.</p>
+                    <div class="flex items-center gap-4 bg-slate-50 p-4 rounded-lg">
+                        <div class="flex-1 text-center">
+                            <span class="block text-xs uppercase font-bold text-slate-400">Deep Work</span>
+                            <span class="text-xl font-mono text-[#513127]">50 mins</span>
+                        </div>
+                        <div class="text-2xl text-orange-300">/</div>
+                        <div class="flex-1 text-center">
+                            <span class="block text-xs uppercase font-bold text-slate-400">Tiger Break</span>
+                            <span class="text-xl font-mono text-[#F76902]">10 mins</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab: Social Awareness -->
+        <section id="social-awareness" class="tab-content">
+            <div class="bg-white p-8 rounded-2xl custom-shadow">
+                <h2 class="text-2xl font-bold mb-4 text-slate-900 border-b-2 border-orange-100 pb-2">3. Social Awareness</h2>
+                <p class="text-slate-600 mb-6">Our campus is unique. Empathy is how we build a truly inclusive community.</p>
+                
+                <div class="grid gap-6">
+                    <div class="p-6 bg-slate-900 text-white rounded-xl relative overflow-hidden">
+                        <div class="absolute -right-4 -bottom-4 opacity-10 text-8xl">
+                            <i class="fas fa-sign-language"></i>
+                        </div>
+                        <h4 class="font-bold text-[#F76902] mb-2 uppercase tracking-widest text-xs">NTID Inclusion</h4>
+                        <p class="text-sm opacity-90 mb-4">RIT is home to the National Technical Institute for the Deaf. Social awareness here involves inclusive communication.</p>
+                        <ul class="text-xs space-y-1 text-orange-100">
+                            <li>• Speak clearly and face your audience.</li>
+                            <li>• Don't cover your mouth while talking.</li>
+                            <li>• Use visual cues in group projects.</li>
+                        </ul>
+                    </div>
+
+                    <div class="p-6 bg-orange-50 border border-orange-100 rounded-xl">
+                        <h4 class="font-bold text-slate-800 mb-2">Perspective Taking</h4>
+                        <p class="text-sm text-slate-700 italic">"I wonder what challenges my lab partner might be facing that I don't see?"</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab: Scenarios -->
+        <section id="scenarios" class="tab-content">
+            <div class="bg-white p-8 rounded-2xl custom-shadow">
+                <h2 class="text-2xl font-bold mb-4 text-slate-900 border-b-2 border-orange-100 pb-2">RIT Real-Life Scenarios</h2>
+                <p class="text-slate-600 mb-6">Apply your SEL skills to common campus situations.</p>
+                
+                <div class="scenario-item">
+                    <div class="p-5 bg-slate-50 rounded-xl mb-4 italic border-l-4 border-[#F76902]">"You're in a group for your Intro to Software project. One teammate hasn't contributed in 3 days, and the deadline is tomorrow. You're feeling angry."</div>
+                    <div class="grid gap-3">
+                        <button onclick="answerScenario(this, 'wrong')" class="text-left p-4 border rounded-lg hover:bg-red-50 transition text-sm">A) Tag them in the Discord #general channel and tell them they're failing the team.</button>
+                        <button onclick="answerScenario(this, 'correct')" class="text-left p-4 border rounded-lg hover:bg-green-50 transition text-sm">B) Take a breath, then DM them: "Hey, we haven't seen your updates. Is everything okay? What can we do to help you finish your part?"</button>
+                        <button onclick="answerScenario(this, 'wrong')" class="text-left p-4 border rounded-lg hover:bg-red-50 transition text-sm">C) Ghost the project yourself because 'why should I care if they don't?'</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Stats / Progress -->
+    <footer class="fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 p-4 flex justify-between items-center px-6 md:px-10 z-50">
+        <div class="flex items-center gap-4">
+            <div class="w-32 md:w-64 bg-slate-200 h-2 rounded-full overflow-hidden">
+                <div id="progress-bar" class="bg-[#F76902] h-full w-20 transition-all duration-500"></div>
+            </div>
+            <span class="hidden md:block text-[10px] font-bold text-slate-400 uppercase tracking-widest">Tiger Training Progress</span>
+        </div>
+        <div class="text-[#F76902] font-bold text-xs flex items-center gap-2 bg-orange-50 px-4 py-2 rounded-full">
+            <i class="fas fa-graduation-cap"></i> RIT 2026 Ready
+        </div>
+    </footer>
+
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active', 'text-[#F76902]');
+                btn.classList.add('text-slate-500');
+            });
+
+            const activeBtn = Array.from(document.querySelectorAll('.nav-btn')).find(b => b.getAttribute('onclick').includes(tabId));
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+                activeBtn.classList.remove('text-slate-500');
+            }
+
+            const tabs = ['welcome', 'self-awareness', 'self-management', 'social-awareness', 'scenarios'];
+            const index = tabs.indexOf(tabId);
+            const progress = ((index + 1) / tabs.length) * 100;
+            document.getElementById('progress-bar').style.width = progress + '%';
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function selectEmotion(btn, emotion) {
+            document.querySelectorAll('.emotion-btn').forEach(b => {
+                b.classList.remove('border-[#F76902]', 'bg-orange-50');
+                b.classList.add('border-slate-200');
+            });
+            btn.classList.add('border-[#F76902]', 'bg-orange-50');
+            
+            const feedback = document.getElementById('emotion-feedback');
+            feedback.classList.remove('hidden');
+            document.getElementById('selected-emotion-text').innerText = emotion.toLowerCase();
+        }
+
+        function checkMindset(el, isCorrect) {
+            if (isCorrect) {
+                el.classList.add('bg-green-50', 'border-green-500', 'text-green-800');
+                el.innerHTML += " <i class='fas fa-check-circle ml-2'></i> Correct! This Tiger used a Growth Mindset.";
+            } else {
+                el.classList.add('bg-red-50', 'border-red-500', 'text-red-800');
+                el.innerHTML += " <i class='fas fa-times-circle ml-2'></i> This is a Fixed Mindset. Tigers keep learning!";
+            }
+            el.style.pointerEvents = 'none';
+        }
+
+        function answerScenario(btn, type) {
+            const parent = btn.parentElement;
+            parent.querySelectorAll('button').forEach(b => {
+                b.classList.remove('bg-green-50', 'border-green-500', 'bg-red-50', 'border-red-500');
+            });
+
+            if (type === 'correct') {
+                btn.classList.add('bg-green-50', 'border-green-500');
+                if (!parent.querySelector('.success-msg')) {
+                    const msg = document.createElement('p');
+                    msg.className = "mt-4 text-green-700 font-bold text-sm success-msg animate-pulse";
+                    msg.innerText = "Excellent! Tigers lead with empathy and clear communication.";
+                    parent.appendChild(msg);
+                }
+            } else {
+                btn.classList.add('bg-red-50', 'border-red-500');
+            }
+        }
+    </script>
+</body>
+</html>
