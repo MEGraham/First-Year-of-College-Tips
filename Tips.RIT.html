@@ -3,164 +3,280 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Freshman Survival Guide</title>
+    <title>Freshman Survival Toolkit</title>
     <style>
         :root {
-            --primary: #4a90e2;
-            --secondary: #50e3c2;
-            --dark: #2c3e50;
-            --light: #f4f7f6;
+            --orange: #f76902;
+            --white: #ffffff;
+            --black: #000000;
+            --gray: #f4f4f4;
+        }
+
+        * {
+            box-sizing: border-box;
+            transition: all 0.3s ease;
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--light);
-            color: var(--dark);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--white);
+            color: var(--black);
             margin: 0;
-            display: flex;
-            justify-content: center;
-            padding: 20px;
-        }
-
-        .container {
-            max-width: 800px;
-            width: 100%;
-        }
-
-        header {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        .card-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-        }
-
-        .card {
-            background: white;
-            border-radius: 12px;
-            padding: 20px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
-            border-top: 5px solid var(--primary);
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
-        }
-
-        .card h3 {
-            margin-top: 0;
-            color: var(--primary);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .content {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.3s ease-out;
-            font-size: 0.95em;
             line-height: 1.6;
         }
 
-        .card.active .content {
-            max-height: 300px;
-            margin-top: 15px;
-        }
-
-        .icon {
-            font-size: 1.2em;
-        }
-
-        #status-bar {
-            background: var(--dark);
-            color: white;
-            padding: 10px;
-            border-radius: 8px;
-            margin-bottom: 20px;
+        /* Hero Section */
+        header {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 60px 20px;
             text-align: center;
+            border-bottom: 8px solid var(--orange);
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        h1 span {
+            color: var(--orange);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            margin-top: 10px;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--white);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .bar-bg {
+            width: 80%;
+            height: 12px;
+            background: var(--gray);
+            margin: 0 auto;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        #bar-fill {
+            width: 0%;
+            height: 100%;
+            background: var(--orange);
+            border-radius: 10px;
+        }
+
+        /* Grid Layout */
+        .main-content {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        /* Interactive Cards */
+        .survival-card {
+            background: var(--white);
+            border: 2px solid var(--black);
+            border-radius: 16px;
+            padding: 30px;
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .survival-card:hover {
+            border-color: var(--orange);
+            transform: translateY(-10px);
+            box-shadow: 10px 10px 0px var(--black);
+        }
+
+        .survival-card h2 {
+            font-size: 1.5rem;
+            margin-top: 0;
+            color: var(--black);
+        }
+
+        .survival-card.unlocked {
+            background: var(--orange);
+            border-color: var(--orange);
+            color: var(--white);
+        }
+
+        .survival-card.unlocked h2 {
+            color: var(--white);
+        }
+
+        .tip-content {
+            display: none;
+            margin-top: 20px;
+            font-weight: 500;
+        }
+
+        .survival-card.active .tip-content {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: var(--black);
+            color: var(--white);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            margin-bottom: 15px;
+        }
+
+        .unlocked .badge {
+            background: var(--white);
+            color: var(--orange);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            background: var(--gray);
+            margin-top: 50px;
             font-weight: bold;
+        }
+
+        .btn-reset {
+            background: var(--black);
+            color: var(--white);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .btn-reset:hover {
+            background: var(--orange);
         }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <header>
-        <h1>🎓 Freshman Survival Toolkit</h1>
-        <p>Master your first year with these essential pillars.</p>
-    </header>
+<header>
+    <h1>Freshman <span>Survival</span> Toolkit</h1>
+    <p class="subtitle">Your interactive roadmap to surviving and thriving in year one.</p>
+</header>
 
-    <div id="status-bar">Tips Read: <span id="count">0</span> / 4</div>
+<div class="progress-container">
+    <div style="text-align: center; margin-bottom: 8px; font-weight: bold;">
+        Readiness Level: <span id="percent">0%</span>
+    </div>
+    <div class="bar-bg">
+        <div id="bar-fill"></div>
+    </div>
+</div>
 
-    <div class="card-grid">
-        <div class="card" onclick="toggleCard(this)">
-            <h3>💰 Finance <span class="icon">+</span></h3>
-            <div class="content">
-                <ul>
-                    <li><strong>Rule of 3:</strong> Wait 3 days before any non-essential purchase.</li>
-                    <li><strong>Textbook Hack:</strong> Never buy new. Check the library reserve or rent digital copies.</li>
-                    <li><strong>Cooking:</strong> Eating out 5x a week is the fastest way to go broke. Learn 3 basic recipes.</li>
-                </ul>
-            </div>
+<div class="main-content">
+    <div class="survival-card" onclick="unlockTip(this, 'finance')">
+        <div class="badge">FINANCE</div>
+        <h2>💰 Budget Like a Pro</h2>
+        <div class="tip-content">
+            <ul>
+                <li>Download a budgeting app (like Mint or YNAB) on day one.</li>
+                <li>Set a "Fun Money" limit to avoid mid-semester broke-ness.</li>
+                <li>Check for student discounts before every purchase.</li>
+            </ul>
         </div>
+    </div>
 
-        <div class="card" onclick="toggleCard(this)">
-            <h3>🍎 Wellness <span class="icon">+</span></h3>
-            <div class="content">
-                <ul>
-                    <li><strong>The 20-Minute Walk:</strong> Reset your stress levels daily with movement.</li>
-                    <li><strong>Hydration:</strong> Carry a reusable bottle. Fatigue is often just dehydration.</li>
-                    <li><strong>Boundaries:</strong> It is okay to say "no" to a party if you are burnt out.</li>
-                </ul>
-            </div>
+    <div class="survival-card" onclick="unlockTip(this, 'health')">
+        <div class="badge">WELLNESS</div>
+        <h2>🍎 Stay Healthy</h2>
+        <div class="tip-content">
+            <ul>
+                <li>The "Freshman 15" is real—utilize the campus gym; it's free!</li>
+                <li>Consistency > Intensity: 7 hours of sleep is non-negotiable.</li>
+                <li>Drink water between every cup of coffee.</li>
+            </ul>
         </div>
+    </div>
 
-        <div class="card" onclick="toggleCard(this)">
-            <h3>📚 Academics <span class="icon">+</span></h3>
-            <div class="content">
-                <ul>
-                    <li><strong>Office Hours:</strong> Visit professors twice a semester. It makes you a person, not a number.</li>
-                    <li><strong>Pomodoro Technique:</strong> Study for 25 mins, break for 5. Repeat.</li>
-                    <li><strong>Early Start:</strong> Aim to finish assignments 2 days before the deadline.</li>
-                </ul>
-            </div>
+    <div class="survival-card" onclick="unlockTip(this, 'academics')">
+        <div class="badge">ACADEMICS</div>
+        <h2>📚 Top of Class</h2>
+        <div class="tip-content">
+            <ul>
+                <li>Treat college like a 9-to-5 job. Study during daylight hours.</li>
+                <li>The Syllabus is your map—mark every deadline now.</li>
+                <li>Find your "Third Space" (a library nook or café) just for focus.</li>
+            </ul>
         </div>
+    </div>
 
-        <div class="card" onclick="toggleCard(this)">
-            <h3>🤝 Social Skills <span class="icon">+</span></h3>
-            <div class="content">
-                <ul>
-                    <li><strong>Join One Club:</strong> Pick one professional and one "just for fun" organization.</li>
-                    <li><strong>Listen More:</strong> Ask people about their majors and hometowns; be a genuine listener.</li>
-                    <li><strong>Safety:</strong> Always use the "Buddy System" when going out at night.</li>
-                </ul>
-            </div>
+    <div class="survival-card" onclick="unlockTip(this, 'social')">
+        <div class="badge">SOCIAL</div>
+        <h2>🤝 Build Your Crew</h2>
+        <div class="tip-content">
+            <ul>
+                <li>Join two clubs: one for your career, one for pure fun.</li>
+                <li>Everyone is nervous. Be the one who says "Hello" first.</li>
+                <li>Quality over quantity. Find friends who hold you accountable.</li>
+            </ul>
         </div>
     </div>
 </div>
 
-<script>
-    let readTips = new Set();
+<footer>
+    <p>Developed for the Class of 2026</p>
+    <button class="btn-reset" onclick="resetProgress()">Reset Progress</button>
+</footer>
 
-    function toggleCard(element) {
-        // Toggle the active class
+<script>
+    let unlockedCategories = new Set();
+    const totalCategories = 4;
+
+    function unlockTip(element, category) {
+        // Toggle Active State
         element.classList.toggle('active');
         
-        // Change icon
-        const icon = element.querySelector('.icon');
-        icon.textContent = element.classList.contains('active') ? '−' : '+';
+        // Add to unlocked set
+        if (!unlockedCategories.has(category)) {
+            unlockedCategories.add(category);
+            element.classList.add('unlocked');
+            updateProgress();
+        }
+    }
 
-        // Update Tracker
-        const title = element.querySelector('h3').textContent;
-        readTips.add(title);
-        document.getElementById('count').textContent = readTips.size;
+    function updateProgress() {
+        const progress = (unlockedCategories.size / totalCategories) * 100;
+        document.getElementById('bar-fill').style.width = progress + '%';
+        document.getElementById('percent').textContent = Math.round(progress) + '%';
+        
+        if(progress === 100) {
+            document.getElementById('percent').textContent = "100% - YOU'RE READY!";
+        }
+    }
+
+    function resetProgress() {
+        unlockedCategories.clear();
+        document.querySelectorAll('.survival-card').forEach(card => {
+            card.classList.remove('active', 'unlocked');
+        });
+        updateProgress();
     }
 </script>
 
